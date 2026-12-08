@@ -4,6 +4,7 @@ import { ProductDetailsPage } from "../pages/product-details.page";
 import { CartPage } from "../pages/cart.page";
 import { CheckoutPage } from "../pages/checkout.page";
 import { ReceiptPage } from "../pages/receipt.page";
+import { purchaseData } from "../data/purchase.data";
 
 test.describe("Jornada de compra", () => {
   test("deve permitir selecionar um produto, alterar a quantidade e acessar o checkout", async ({
@@ -15,13 +16,13 @@ test.describe("Jornada de compra", () => {
 
     await test.step("Selecionar um produto da vitrine", async () => {
       const listingPage = new ListingPage(page);
-      await listingPage.selectProduct("Augusta Pullover Jacket");
+      await listingPage.selectProduct(purchaseData.productName);
     });
 
     await test.step("Adicionar o produto ao carrinho", async () => {
       const productDetailsPage = new ProductDetailsPage(page);
-      await productDetailsPage.selectRadioOption("XL");
-      await productDetailsPage.selectRadioOption("Red");
+      await productDetailsPage.selectRadioOption(purchaseData.size);
+      await productDetailsPage.selectRadioOption(purchaseData.color);
       await productDetailsPage.clickBuyButton();
       await productDetailsPage.clickSeeCartButton();
     });
@@ -30,22 +31,25 @@ test.describe("Jornada de compra", () => {
       const cartPage = new CartPage(page);
       await cartPage.increaseItemQuantity();
       await cartPage.updateCart();
-      await cartPage.checkItemSubtotal("114,00");
+      await cartPage.checkItemSubtotal(purchaseData.expectedSubtotal);
       await cartPage.clickCompleteOrderButton();
     });
 
     await test.step("Ir para o checkout e finalizar a compra", async () => {
       const checkoutPage = new CheckoutPage(page);
-      await checkoutPage.fillInput("Nome", "John");
-      await checkoutPage.fillInput("Sobrenome", "Doe");
-      await checkoutPage.fillInput("Nome da empresa (opcional)", "Aarin Tech");
-      await checkoutPage.fillInput("Endereço", "123 Main St");
-      await checkoutPage.fillInput("Cidade", "Anytown");
-      await checkoutPage.fillInput("CEP", "04657-000");
-      await checkoutPage.fillInput("Telefone", "+55 11 5455-1234");
+      await checkoutPage.fillInput("Nome", purchaseData.customer.firstName);
+      await checkoutPage.fillInput("Sobrenome", purchaseData.customer.lastName);
+      await checkoutPage.fillInput(
+        "Nome da empresa (opcional)",
+        purchaseData.customer.company,
+      );
+      await checkoutPage.fillInput("Endereço", purchaseData.customer.address);
+      await checkoutPage.fillInput("Cidade", purchaseData.customer.city);
+      await checkoutPage.fillInput("CEP", purchaseData.customer.postalCode);
+      await checkoutPage.fillInput("Telefone", purchaseData.customer.phone);
       await checkoutPage.fillInput(
         "Endereço de e-mail",
-        "john.doe@example.com",
+        purchaseData.customer.email,
       );
       await checkoutPage.acceptTerms();
       await checkoutPage.placeOrder();
@@ -54,7 +58,7 @@ test.describe("Jornada de compra", () => {
     await test.step("Validar a finalização da compra", async () => {
       const receiptPage = new ReceiptPage(page);
       await receiptPage.validateOrderReceived();
-      await receiptPage.validateTotalValue("R$114,00");
+      await receiptPage.validateTotalValue(purchaseData.expectedTotal);
     });
   });
 });

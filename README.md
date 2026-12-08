@@ -26,6 +26,8 @@ A automação foi construída com foco em legibilidade, organização e facilida
 ```text
 .
 ├── tests/
+│   ├── data/
+│   │   └── purchase.data.ts
 │   ├── e2e/
 │   │   └── purchase-flow.spec.ts
 │   └── pages/
@@ -181,19 +183,22 @@ A prioridade foi dada ao impacto funcional e à consistência das informações 
 
 ## 5. Investigação: pagamento aprovado, mas o pedido não aparece em "Meus Pedidos"
 
-Minha primeira suspeita seria que o pedido ficou parado em alguma etapa assíncrona do processamento, como uma fila de mensagens.
+Minha primeira ação seria selecionar uma transação afetada e realizar uma correlação de ponta a ponta usando todos os identificadores disponíveis, como `order_id`, `payment_id`, usuário, e-mail, data e horário aproximado da compra e, se existir, `correlation_id` ou `transaction_id`.
 
-Para investigar, seguiria estes passos:
+A hipótese inicial seria que o pagamento foi aprovado, mas o evento responsável pela criação ou atualização do pedido não foi processado corretamente. Isso pode acontecer por falha no webhook do provedor de pagamento, erro na publicação ou no consumo de uma mensagem, pedido enviado para uma fila de erro, problema de persistência ou associação incorreta entre o pedido e o usuário.
 
-1. **Confirmar o pagamento:** conversaria com a pessoa responsável pelo processo de pagamento ou com o time de Produto para confirmar se a transação foi realmente aprovada.
-2. **Consultar os logs:** procuraria registros relacionados à transação utilizando o identificador, usuário e horário aproximado.
-3. **Investigar o processamento assíncrono:** com o apoio do Backend, verificaria se o evento chegou à fila esperada, se foi consumido ou se ocorreu algum bloqueio durante o processamento.
-4. **Conferir a persistência dos dados:** verificaria com o Backend se as informações do pedido chegaram ao banco de dados e se foram associadas ao usuário correto.
-5. **Comparar com um caso de sucesso:** usaria uma compra em que o pedido apareceu normalmente como referência para identificar em qual etapa os fluxos se diferenciam.
+Para reduzir a incerteza rapidamente, eu compararia uma transação afetada com uma transação bem-sucedida e verificaria, nessa ordem:
 
-Com essas verificações, seria possível reduzir bastante a incerteza e entender se a falha está na confirmação do pagamento, no processamento da fila, na persistência do pedido ou na disponibilização dos dados em "Meus Pedidos".
+1. Se o pagamento foi realmente capturado ou liquidado, e não apenas autorizado ou marcado como aprovado pelo frontend.
+2. Se o webhook ou evento de confirmação foi recebido pelo backend.
+3. Se o evento foi publicado, consumido ou direcionado para uma fila de erro.
+4. Se houve erro durante a criação do pedido ou sua associação ao usuário.
+5. Se o pedido foi persistido corretamente no banco de dados.
+6. Se o endpoint de “Meus Pedidos” retorna o pedido e se o problema está apenas na interface, no cache ou na leitura de uma réplica atrasada.
 
-O objetivo seria abrir um bug direcionado, com evidências, identificadores para rastreamento, etapa provável da falha e comportamento esperado. Assim, o time responsável teria informações concretas para reproduzir e investigar o problema, evitando uma descrição genérica como "pedido não aparece".
+Com essa investigação, eu conseguiria identificar em qual etapa o fluxo deixou de avançar: confirmação do pagamento, comunicação entre serviços, processamento assíncrono, persistência ou consulta dos pedidos.
+
+O resultado esperado seria um defeito registrado com os identificadores da transação, horários, evidências dos logs, etapa provável da falha, comportamento atual e comportamento esperado. Assim, o time de Produto e o time de Backend receberiam informações suficientes para reproduzir o problema e direcionar a correção.
 
 ## 6. Próximas evoluções
 

@@ -7,6 +7,10 @@ export class CartPage {
     return this.page.getByRole("button", { name: "+", exact: true });
   }
 
+  private get quantityInput(): Locator {
+    return this.page.locator('input[type="number"][title="Qty"]');
+  }
+
   private get itemSubtotal(): Locator {
     return this.page.locator("td.product-subtotal");
   }
@@ -20,8 +24,11 @@ export class CartPage {
   }
 
   async increaseItemQuantity(): Promise<void> {
+    await expect(this.quantityInput).toHaveValue("1");
+
     await this.page.waitForLoadState("networkidle");
     await this.increaseQuantityButton.click();
+    await expect(this.quantityInput).toHaveValue("2");
   }
 
   async updateCart(): Promise<void> {

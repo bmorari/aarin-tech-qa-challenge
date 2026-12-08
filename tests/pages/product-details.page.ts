@@ -19,12 +19,24 @@ export class ProductDetailsPage {
     });
   }
 
-  async selectRadioOption(radioName: string): Promise<void> {
-    const radioOption = this.optionByValue(radioName);
+  async selectRadioOption(value: string): Promise<void> {
+    const option = this.optionByValue(value);
 
-    await expect(radioOption).toBeVisible({ timeout: 15_000 });
-    await radioOption.scrollIntoViewIfNeeded();
-    await radioOption.click({ force: true });
+    await expect(option).toBeVisible({
+      timeout: 15_000,
+    });
+
+    await option.scrollIntoViewIfNeeded();
+
+    await option.click({
+      force: true,
+    });
+
+    await expect(option).toHaveAttribute("aria-checked", "true", {
+      timeout: 5_000,
+    });
+
+    await expect(option).toHaveClass(/selected/);
   }
 
   async clickBuyButton(): Promise<void> {
