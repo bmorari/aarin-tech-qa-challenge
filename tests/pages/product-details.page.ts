@@ -3,11 +3,8 @@ import { expect, Page, Locator } from "@playwright/test";
 export class ProductDetailsPage {
   constructor(private readonly page: Page) {}
 
-  private radioByName(radioName: string): Locator {
-    return this.page.getByRole("radio", {
-      name: radioName,
-      exact: true,
-    });
+  private optionByValue(value: string): Locator {
+    return this.page.locator(`li[role="radio"][data-value="${value}"]`);
   }
 
   private get addToCartButton(): Locator {
@@ -23,7 +20,7 @@ export class ProductDetailsPage {
   }
 
   async selectRadioOption(radioName: string): Promise<void> {
-    const radioOption = this.radioByName(radioName);
+    const radioOption = this.optionByValue(radioName);
 
     await expect(radioOption).toBeVisible({ timeout: 15_000 });
     await radioOption.scrollIntoViewIfNeeded();
