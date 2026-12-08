@@ -21,7 +21,7 @@ test.describe("Jornada de compra", () => {
     await test.step("Adicionar o produto ao carrinho", async () => {
       const productDetailsPage = new ProductDetailsPage(page);
       await productDetailsPage.selectRadioOption("XS");
-      await productDetailsPage.selectRadioOption("Blue");
+      await productDetailsPage.selectRadioOption("Red");
       await productDetailsPage.clickBuyButton();
       await productDetailsPage.clickSeeCartButton();
     });
