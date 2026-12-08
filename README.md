@@ -211,11 +211,11 @@ A ideia é evoluir a cobertura a partir do fluxo principal já automatizado, man
 
 ## 7. Evidências
 
-As evidências da execução estão disponíveis na pasta `evidence/`, localizada na raiz do projeto:
+As evidências da execução estão disponíveis na pasta `evidence/`:
 
-- **Screenshot da execução local:** `evidence/`
-- **Vídeo da execução local:** `evidence/`
-- **Print do relatório do Playwright:** `evidence/`
+- **Screenshot da execução local:** `evidence/execution-local.png`
+- **Vídeo da execução local:** `evidence/execution-video.mov`
+- **Print do relatório Playwright:** `evidence/playwright-report.png`
 
 Em caso de falha, os arquivos gerados pelo Playwright ficam nos diretórios configurados para o relatório e os resultados dos testes, normalmente:
 
