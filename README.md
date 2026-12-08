@@ -29,6 +29,10 @@ A automação foi construída com foco em legibilidade, organização e facilida
 │   ├── e2e/
 │   │   └── purchase-flow.spec.ts
 │   └── pages/
+├── evidence/
+│   ├── execution-local.png
+│   ├── execution-video.mov
+│   └── playwright-report.png
 ├── .github/
 │   └── workflows/
 │       └── playwright.yml
@@ -36,8 +40,6 @@ A automação foi construída com foco em legibilidade, organização e facilida
 ├── tsconfig.json
 └── package.json
 ```
-
-Os Page Objects concentram os seletores e as ações de cada página. Dessa forma, o teste principal fica mais próximo da jornada do usuário e alterações na interface podem ser tratadas em um único lugar.
 
 ### Cenário automatizado
 
@@ -140,7 +142,7 @@ npm run report
 
 ### Cenários considerados mais críticos
 
-Durante o mapeamento, priorizei os cenários que representam as etapas centrais da jornada de compra e que podem comprometer a experiência do usuário caso apresentem falhas.
+Durante o mapeamento, eu priorizaria os cenários que representam as etapas centrais da jornada de compra e que podem comprometer a experiência do usuário caso apresentem falhas.
 
 1. **Seleção e inclusão do produto no carrinho:** validar se o produto escolhido, incluindo suas variações de tamanho e cor, é o mesmo que aparece no carrinho.
 2. **Alteração da quantidade:** verificar se a quantidade pode ser modificada e se o carrinho reflete o novo valor.
@@ -209,10 +211,11 @@ A ideia é evoluir a cobertura a partir do fluxo principal já automatizado, man
 
 ## 7. Evidências
 
-- **Relatório HTML:** [adicionar link ou caminho]
-- **Screenshot da execução:** [adicionar link ou caminho]
-- **Vídeo da execução:** [adicionar link ou caminho, se disponível]
-- **Trace do Playwright:** [adicionar link ou caminho, se disponível]
+As evidências da execução estão disponíveis na pasta `evidence/`, localizada na raiz do projeto:
+
+- **Screenshot da execução local:** `evidence/`
+- **Vídeo da execução local:** `evidence/`
+- **Print do relatório do Playwright:** `evidence/`
 
 Em caso de falha, os arquivos gerados pelo Playwright ficam nos diretórios configurados para o relatório e os resultados dos testes, normalmente:
 
