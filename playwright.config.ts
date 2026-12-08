@@ -16,6 +16,7 @@ export default defineConfig({
   ],
   use: {
     baseURL: process.env.BASE_URL ?? "http://lojaebac.ebaconline.art.br",
+    viewport: { width: 1280, height: 720 },
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "retain-on-failure",

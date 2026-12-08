@@ -34,7 +34,7 @@ jobs:
         run: npx eslint .
 
       - name: Run tests
-        run: npm test
+        run: xvfb-run --auto-servernum npx playwright test --headed
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
